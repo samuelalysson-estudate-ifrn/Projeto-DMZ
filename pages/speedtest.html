@@ -1,0 +1,92 @@
+<!-- ByteLink - Teste de velocidade -->
+<section class="section page-section reveal" aria-labelledby="speedtest-title">
+  <div class="container">
+    <header class="section__header">
+      <span class="section__label">Speed Test</span>
+      <h1 id="speedtest-title" class="section__title">Teste sua conexão</h1>
+      <p class="section__desc">Medição real via Cloudflare. Servidor: <strong id="speed-server">Natal, RN</strong></p>
+    </header>
+
+    <div class="speedtest-layout">
+      <div class="glass" style="padding:2rem">
+        <div class="speedometer-wrap">
+          <svg class="speedometer" viewBox="0 0 280 160" aria-hidden="true">
+            <path d="M 30 140 A 110 110 0 0 1 250 140" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round"/>
+            <path id="speed-arc" d="M 30 140 A 110 110 0 0 1 250 140" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="345" stroke-dashoffset="345"/>
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0066FF"/>
+                <stop offset="100%" stop-color="#00C6FF"/>
+              </linearGradient>
+            </defs>
+            <g class="speedometer__needle" id="speed-needle" transform="rotate(-90 140 140)">
+              <line x1="140" y1="140" x2="140" y2="50" stroke="#00C6FF" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="140" cy="140" r="8" fill="#0066FF"/>
+            </g>
+            <text x="140" y="130" text-anchor="middle" fill="#fff" font-size="28" font-weight="700" id="gauge-value">0</text>
+            <text x="140" y="150" text-anchor="middle" fill="#a0a0b8" font-size="12">Mbps</text>
+          </svg>
+        </div>
+
+        <div class="progress-steps" aria-label="Etapas do teste">
+          <div class="progress-step" id="step-ping">
+            <div class="progress-step__dot">1</div>
+            <span class="progress-step__label">Ping</span>
+          </div>
+          <div class="progress-step" id="step-download">
+            <div class="progress-step__dot">2</div>
+            <span class="progress-step__label">Download</span>
+          </div>
+          <div class="progress-step" id="step-upload">
+            <div class="progress-step__dot">3</div>
+            <span class="progress-step__label">Upload</span>
+          </div>
+        </div>
+
+        <div style="text-align:center">
+          <button type="button" id="speedtest-start" class="btn btn--primary btn--lg" aria-label="Iniciar teste de velocidade">
+            <i data-lucide="play"></i> Iniciar teste
+          </button>
+          <p id="speedtest-status" class="section__desc" style="margin-top:1rem">Clique para iniciar a medição</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card__value" id="metric-download">0</div>
+            <div class="metric-card__label">Download (Mbps)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__value" id="metric-upload">0</div>
+            <div class="metric-card__label">Upload (Mbps)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__value" id="metric-ping">0</div>
+            <div class="metric-card__label">Ping (ms)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__value" id="metric-jitter">0</div>
+            <div class="metric-card__label">Jitter (ms)</div>
+          </div>
+        </div>
+
+        <div id="speed-result-panel" class="glass" style="padding:1.5rem;margin-top:1.5rem;display:none">
+          <h3>Resultado</h3>
+          <p id="speed-quality" style="font-size:1.25rem;font-weight:700;margin:0.5rem 0"></p>
+          <p id="speed-plan-compare" class="section__desc"></p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+            <button type="button" id="speed-share" class="btn btn--ghost btn--sm">Compartilhar</button>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:1.5rem;margin-top:1.5rem">
+          <h3>Histórico (últimos 5)</h3>
+          <ul id="speed-history" style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted)">
+            <li>Nenhum teste realizado ainda.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

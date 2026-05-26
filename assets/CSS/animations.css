@@ -1,0 +1,130 @@
+/* BytrLink - Animações */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(138, 61, 204, 0.4), 0 0 40px rgba(0, 120, 231, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(138, 61, 204, 0.7), 0 0 60px rgba(0, 120, 231, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatRocket {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 0.15s; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 0.25s; }
+
+#app-content {
+  transition: opacity 0.3s ease;
+}
+
+#app-content.page-transition-out { opacity: 0; }
+#app-content.page-transition-in { animation: fadeIn 0.3s ease; }
+
+.plan-card-v2.reveal--visible {
+  animation: fadeInUp 0.6s ease backwards;
+}
+
+.plan-card-v2--featured.reveal--visible {
+  animation: fadeInUp 0.6s ease 0.1s backwards;
+}
+
+.accordion-item__trigger i {
+  transition: transform 0.3s ease;
+}
+
+.accordion-item--open .accordion-item__trigger i {
+  transform: rotate(180deg);
+}
+
+.plan-card-v2--featured {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 2rem auto;
+}
+
+.protocol-success {
+  text-align: center;
+  padding: 2rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.protocol-success__number {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--purple);
+  margin: 1rem 0;
+}
+
+.hero__rocket-img {
+  animation: floatRocket 4s ease-in-out infinite;
+}
+
+.hero__rocket-img--empty {
+  width: 100%;
+  max-width: 560px;
+  min-height: 280px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}

@@ -1,0 +1,60 @@
+<!-- ByteLink - Cobertura -->
+<section class="section page-section reveal" aria-labelledby="coverage-title">
+  <div class="container">
+    <header class="section__header">
+      <span class="section__label">Cobertura</span>
+      <h1 id="coverage-title" class="section__title">Verifique a cobertura na sua região</h1>
+      <p class="section__desc">Mapa interativo do Rio Grande do Norte. Verde = disponível, amarelo = em expansão, vermelho = indisponível.</p>
+    </header>
+
+    <div class="coverage-layout">
+      <div>
+        <div id="coverage-map" class="map-container" role="application" aria-label="Mapa de cobertura ByteLink"></div>
+        <div class="glass" style="padding:1.5rem;margin-top:1rem">
+          <div class="form-group">
+            <label class="form-label" for="coverage-query">Digite seu bairro ou CEP</label>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+              <input type="text" id="coverage-query" class="form-input" placeholder="Ex: Tirol ou 59020" aria-describedby="coverage-hint">
+              <button type="button" id="coverage-search-btn" class="btn btn--primary">Consultar</button>
+            </div>
+            <span id="coverage-hint" class="form-error" style="color:var(--text-muted)">Exemplos: Ponta Negra, Tirol, 59065</span>
+          </div>
+          <div id="coverage-result" class="coverage-result" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:1.5rem" id="waitlist-section" hidden>
+        <h3>Lista de espera</h3>
+        <p class="section__desc" style="margin-bottom:1rem">Seu bairro ainda não tem cobertura. Cadastre-se para ser avisado.</p>
+        <form id="waitlist-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="waitlist-name">Nome completo</label>
+            <input type="text" id="waitlist-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="waitlist-email">E-mail</label>
+            <input type="email" id="waitlist-email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="waitlist-phone">Telefone</label>
+            <input type="tel" id="waitlist-phone" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="waitlist-neighborhood">Bairro</label>
+            <input type="text" id="waitlist-neighborhood" class="form-input" readonly>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Entrar na lista de espera</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="glass reveal" style="padding:1.5rem;margin-top:2rem">
+      <h3>Legenda</h3>
+      <ul style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1rem">
+        <li><span style="color:var(--success)">●</span> Disponível — instalação em 3-5 dias úteis</li>
+        <li><span style="color:var(--warning)">●</span> Em expansão — 15-30 dias</li>
+        <li><span style="color:var(--danger)">●</span> Indisponível — lista de espera</li>
+      </ul>
+    </div>
+  </div>
+</section>

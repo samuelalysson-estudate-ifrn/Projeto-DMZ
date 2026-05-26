@@ -1,0 +1,189 @@
+<!-- ByteLink - Área do cliente -->
+<section class="section page-section" aria-labelledby="client-title">
+  <div class="container">
+    <!-- Login -->
+    <div id="auth-login" class="auth-card glass reveal">
+      <header class="section__header" style="margin-bottom:1.5rem">
+        <h1 id="client-title" class="section__title">Área do Cliente</h1>
+        <p class="section__desc">Acesse faturas, chamados e acompanhe sua instalação.</p>
+      </header>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-cpf">CPF</label>
+          <input type="text" id="login-cpf" class="form-input" placeholder="000.000.000-00" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Senha</label>
+          <input type="password" id="login-password" class="form-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+        <p style="margin-top:1rem;text-align:center;font-size:0.85rem;color:var(--text-muted)">
+          Demo: CPF 000.000.000-00 | Senha: bytelink2024
+        </p>
+        <p style="margin-top:1rem;text-align:center">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-forgot">Esqueci minha senha</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-first-access">Primeiro acesso</button>
+        </p>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="auth-dashboard" hidden>
+      <header class="reveal" style="margin-bottom:2rem">
+        <h1>Olá, <span id="dash-name">Cliente</span>!</h1>
+        <p class="section__desc">Plano <strong id="dash-plan">—</strong></p>
+      </header>
+
+      <div class="kpi-grid reveal">
+        <div class="kpi-card">
+          <div class="kpi-card__label">Status da conexão</div>
+          <div class="kpi-card__value" id="dash-connection">
+            <span class="status-dot status-dot--online"></span> Online
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__label">Velocidade</div>
+          <div class="kpi-card__value">
+            <a href="#speedtest" data-route="speedtest">Fazer Speed Test →</a>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__label">Fatura</div>
+          <div class="kpi-card__value" id="dash-invoice">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__label">Pontos fidelidade</div>
+          <div class="kpi-card__value" id="dash-points">0</div>
+        </div>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button type="button" class="tab-btn tab-btn--active" data-tab="tickets" role="tab">Chamados</button>
+        <button type="button" class="tab-btn" data-tab="installation" role="tab">Instalação</button>
+        <button type="button" class="tab-btn" data-tab="billing" role="tab">Financeiro</button>
+        <button type="button" class="tab-btn" data-tab="settings" role="tab">Configurações</button>
+      </div>
+
+      <div id="tab-tickets" class="tab-panel tab-panel--active reveal">
+        <button type="button" class="btn btn--primary" id="btn-new-ticket">+ Abrir Novo Chamado</button>
+        <div class="ticket-list" id="ticket-list"></div>
+      </div>
+
+      <div id="tab-installation" class="tab-panel reveal">
+        <div class="glass" style="padding:1.5rem">
+          <p class="badge badge--yellow" style="margin-bottom:1rem">Aguardando instalação</p>
+          <div class="timeline" id="install-timeline"></div>
+          <p id="tech-eta" style="margin-top:1rem;padding:1rem;background:rgba(0,102,255,0.15);border-radius:8px">
+            <i data-lucide="bell"></i> Seu técnico chegará em aproximadamente 2 horas
+          </p>
+          <div id="tech-route-map" class="map-container map-container--sm" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div id="tab-billing" class="tab-panel reveal">
+        <div id="invoice-list"></div>
+      </div>
+
+      <div id="tab-settings" class="tab-panel reveal">
+        <form id="settings-form" class="glass" style="padding:1.5rem;max-width:500px">
+          <div class="form-group">
+            <label class="form-label" for="settings-email">E-mail de contato</label>
+            <input type="email" id="settings-email" class="form-input" value="cliente@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="settings-phone">Telefone</label>
+            <input type="tel" id="settings-phone" class="form-input" value="(84) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="settings-password">Nova senha</label>
+            <input type="password" id="settings-password" class="form-input" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="settings-sms" checked> Notificações por SMS</label>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="settings-email-notif" checked> Notificações por e-mail</label>
+          </div>
+          <button type="submit" class="btn btn--primary">Salvar</button>
+          <button type="button" class="btn btn--ghost" id="btn-logout" style="margin-left:0.5rem">Sair</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal esqueci senha -->
+<div class="modal" id="modal-forgot" role="dialog" aria-labelledby="modal-forgot-title" aria-modal="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__content">
+    <button type="button" class="modal__close" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+    <h2 id="modal-forgot-title">Recuperar senha</h2>
+    <p class="section__desc">Informe CPF e e-mail para receber link de recuperação.</p>
+    <form id="forgot-form">
+      <div class="form-group">
+        <label class="form-label" for="forgot-cpf">CPF</label>
+        <input type="text" id="forgot-cpf" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="forgot-email">E-mail</label>
+        <input type="email" id="forgot-email" class="form-input">
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Enviar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal primeiro acesso -->
+<div class="modal" id="modal-first" role="dialog" aria-labelledby="modal-first-title" aria-modal="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__content">
+    <button type="button" class="modal__close" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+    <h2 id="modal-first-title">Primeiro acesso</h2>
+    <form id="first-access-form">
+      <div class="form-group">
+        <label class="form-label" for="first-cpf">CPF</label>
+        <input type="text" id="first-cpf" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="first-contract">Número do contrato</label>
+        <input type="text" id="first-contract" class="form-input" placeholder="BL-XXXXX">
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Cadastrar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal novo chamado -->
+<div class="modal" id="modal-ticket" role="dialog" aria-labelledby="modal-ticket-title" aria-modal="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__content">
+    <button type="button" class="modal__close" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+    <h2 id="modal-ticket-title">Novo chamado</h2>
+    <form id="new-ticket-form">
+      <div class="form-group">
+        <label class="form-label" for="ticket-type">Tipo</label>
+        <select id="ticket-type" class="form-select">
+          <option value="Suporte Técnico">Suporte Técnico</option>
+          <option value="Instalação">Instalação</option>
+          <option value="Comercial">Comercial</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ticket-desc">Descrição</label>
+        <textarea id="ticket-desc" class="form-textarea" required minlength="10"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Abrir chamado</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal detalhe chamado -->
+<div class="modal" id="modal-ticket-detail" role="dialog" aria-labelledby="modal-detail-title" aria-modal="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__content" style="max-width:600px">
+    <button type="button" class="modal__close" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+    <h2 id="modal-detail-title">Chamado</h2>
+    <div id="ticket-detail-body"></div>
+    <div class="chat-messages" id="ticket-chat"></div>
+  </div>
+</div>
