@@ -230,6 +230,14 @@ const AuthModule = (function () {
   function showLogin() {
     document.getElementById('auth-login').hidden = false;
     document.getElementById('auth-dashboard').hidden = true;
+    const pass = document.getElementById('login-password');
+    if (pass) pass.value = '';
+  }
+
+  function handleLogout() {
+    logout();
+    showLogin();
+    ByteLink.toast('Você saiu da área do cliente.');
   }
 
   function openModal(id) {
@@ -308,23 +316,27 @@ const AuthModule = (function () {
     if (session) showDashboard(session);
     else showLogin();
 
-    document.getElementById('login-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const cpf = document.getElementById('login-cpf').value;
-      const pass = document.getElementById('login-password').value;
-      const s = login(cpf, pass);
-      if (s) {
-        showDashboard(s);
-        ByteLink.toast('Bem-vindo de volta!');
-      } else {
-        ByteLink.toast('CPF ou senha inválidos', 'error');
-      }
-    });
+    const loginForm = document.getElementById('login-form');
+    if (loginForm && !loginForm._authBound) {
+      loginForm._authBound = true;
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cpf = document.getElementById('login-cpf').value;
+        const pass = document.getElementById('login-password').value;
+        const s = login(cpf, pass);
+        if (s) {
+          showDashboard(s);
+          ByteLink.toast('Bem-vindo de volta!');
+        } else {
+          ByteLink.toast('CPF ou senha inválidos', 'error');
+        }
+      });
+    }
 
-    document.getElementById('btn-logout')?.addEventListener('click', () => {
-      logout();
-      showLogin();
-      ByteLink.toast('Sessão encerrada.');
+    document.querySelectorAll('[data-logout]').forEach((btn) => {
+      if (btn._logoutBound) return;
+      btn._logoutBound = true;
+      btn.addEventListener('click', handleLogout);
     });
 
     document.getElementById('settings-form')?.addEventListener('submit', (e) => {

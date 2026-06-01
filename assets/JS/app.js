@@ -144,12 +144,62 @@
 
   function initHome() {
     initStatsCounters();
+    initHeroCarousel();
     initReviewsCarousel();
     initReviewForm();
     initHomeCepForm();
     initHeroParallax();
     initFaq();
     initChatWidget();
+  }
+
+  function initHeroCarousel() {
+    const track = document.getElementById('hero-carousel-track');
+    const dotsWrap = document.getElementById('hero-carousel-dots');
+    const slides = track?.querySelectorAll('.hero-carousel__slide');
+    if (!track || !slides?.length) return;
+
+    let idx = 0;
+    let interval;
+
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-carousel__dot' + (i === 0 ? ' hero-carousel__dot--active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-label', `Slide ${i + 1}`);
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        clearInterval(interval);
+        goTo(i);
+        startAutoplay();
+      });
+      dotsWrap.appendChild(btn);
+    });
+
+    const dots = dotsWrap.querySelectorAll('.hero-carousel__dot');
+
+    function goTo(i) {
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, j) => {
+        d.classList.toggle('hero-carousel__dot--active', j === idx);
+        d.setAttribute('aria-selected', j === idx ? 'true' : 'false');
+      });
+    }
+
+    function startAutoplay() {
+      clearInterval(interval);
+      interval = setInterval(() => goTo(idx + 1), 6000);
+    }
+
+    const wrap = document.getElementById('hero-carousel');
+    wrap?.addEventListener('mouseenter', () => clearInterval(interval));
+    wrap?.addEventListener('mouseleave', startAutoplay);
+
+    goTo(0);
+    startAutoplay();
   }
 
   function initStatsCounters() {
@@ -259,21 +309,21 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const cep = input.value.replace(/\D/g, '');
-      const nb = ByteLink.neighborhoods.find((n) => n.cep && cep.startsWith(n.cep)) ||
-        ByteLink.findNeighborhood(input.value);
+      const lookup = ByteLink.lookupCepCoverage(cep);
       if (!result) return;
-      if (!nb) {
+      if (!lookup.valid) {
         result.className = 'cep-result cep-result--visible';
         result.style.background = 'rgba(239,68,68,0.2)';
         result.style.color = '#fff';
-        result.innerHTML = '<strong>CEP não encontrado</strong><p>Tente outro CEP ou consulte o mapa completo.</p>';
+        result.innerHTML = `<strong>CEP inválido</strong><p>${lookup.message}</p>`;
         return;
       }
+      const nb = lookup.neighborhood;
       const info = ByteLink.getStatusLabel(nb.status);
       result.className = 'cep-result cep-result--visible';
-      result.style.background = nb.status === 'available' ? 'rgba(34,197,94,0.25)' : nb.status === 'expanding' ? 'rgba(234,179,8,0.25)' : 'rgba(239,68,68,0.2)';
+      result.style.background = 'rgba(34,197,94,0.25)';
       result.style.color = '#fff';
-      result.innerHTML = `<strong>${nb.nome}</strong> — ${info.label}<br>${nb.installDays ? 'Prazo: ' + nb.installDays : 'Lista de espera disponível'}`;
+      result.innerHTML = `<strong>${nb.nome}</strong> — ${info.label}<br>Prazo: ${nb.installDays}`;
     });
   }
 

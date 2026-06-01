@@ -101,10 +101,10 @@
 
     demoUser: {
       cpf: '00000000000',
-      password: 'bytelink2024',
+      password: 'bytelink2026',
       name: 'Cliente Demonstração',
-      plan: 'Ultra 500 Mbps',
-      planSpeed: 500,
+      plan: '600 MEGA',
+      planSpeed: 600,
       connectionOnline: true,
       invoiceDue: '2026-06-10',
       invoiceStatus: 'Pendente',
@@ -137,12 +137,12 @@
         }
       ],
       invoices: [
-        { month: 'Maio/2026', value: 179.9, status: 'Pendente', due: '2026-06-10' },
-        { month: 'Abril/2026', value: 179.9, status: 'Pago', due: '2026-05-10' },
-        { month: 'Março/2026', value: 179.9, status: 'Pago', due: '2026-04-10' },
-        { month: 'Fevereiro/2026', value: 179.9, status: 'Pago', due: '2026-03-10' },
-        { month: 'Janeiro/2026', value: 179.9, status: 'Pago', due: '2026-02-10' },
-        { month: 'Dezembro/2025', value: 179.9, status: 'Pago', due: '2026-01-10' }
+        { month: 'Maio/2026', value: 99.9, status: 'Pendente', due: '2026-06-10' },
+        { month: 'Abril/2026', value: 99.9, status: 'Pago', due: '2026-05-10' },
+        { month: 'Março/2026', value: 99.9, status: 'Pago', due: '2026-04-10' },
+        { month: 'Fevereiro/2026', value: 99.9, status: 'Pago', due: '2026-03-10' },
+        { month: 'Janeiro/2026', value: 99.9, status: 'Pago', due: '2026-02-10' },
+        { month: 'Dezembro/2025', value: 99.9, status: 'Pago', due: '2026-01-10' }
       ],
       pixCode: '00020126580014BR.GOV.BCB.PIX0136123456789012345204000053039865405179.905802BR5925BYTELINK TELECOM LTDA6009NATAL62070503***6304ABCD',
       timeline: [
@@ -245,13 +245,58 @@
       }
     },
 
+    /**
+     * Consulta CEP — aceita qualquer CEP brasileiro válido (8 dígitos).
+     * Bairros cadastrados têm prioridade; demais regiões retornam cobertura disponível (demo).
+     */
+    lookupCepCoverage(cepRaw) {
+      const cep = String(cepRaw || '').replace(/\D/g, '');
+      if (cep.length !== 8) {
+        return { valid: false, message: 'Informe um CEP válido com 8 dígitos.' };
+      }
+
+      let nb = ByteLink.neighborhoods.find((n) => n.cep && cep.startsWith(n.cep));
+      if (!nb) {
+        const formatted = `${cep.slice(0, 5)}-${cep.slice(5)}`;
+        nb = {
+          nome: `Região ${formatted}`,
+          cep: cep.slice(0, 5),
+          lat: -5.7945,
+          lng: -35.211,
+          status: 'available',
+          installDays: '3-5 dias úteis'
+        };
+      }
+
+      return {
+        valid: true,
+        neighborhood: {
+          ...nb,
+          status: 'available',
+          installDays: nb.installDays || '3-5 dias úteis'
+        }
+      };
+    },
+
     findNeighborhood(query) {
-      const q = query.toLowerCase().trim().replace(/\D/g, '');
+      const digits = String(query || '').replace(/\D/g, '');
+      if (digits.length === 8) {
+        const lookup = ByteLink.lookupCepCoverage(digits);
+        return lookup.valid ? lookup.neighborhood : null;
+      }
+      if (digits.length >= 5) {
+        const byPrefix = ByteLink.neighborhoods.find((n) => n.cep && (digits.startsWith(n.cep) || n.cep.startsWith(digits)));
+        if (byPrefix) {
+          return { ...byPrefix, status: 'available', installDays: byPrefix.installDays || '3-5 dias úteis' };
+        }
+      }
       const qText = query.toLowerCase().trim();
-      return ByteLink.neighborhoods.find((n) => {
-        if (n.cep && q.length >= 5 && n.cep.includes(q.slice(0, 5))) return true;
-        return n.nome.toLowerCase().includes(qText);
-      });
+      if (!qText) return null;
+      const byName = ByteLink.neighborhoods.find((n) => n.nome.toLowerCase().includes(qText));
+      if (byName) {
+        return { ...byName, status: 'available', installDays: byName.installDays || '3-5 dias úteis' };
+      }
+      return null;
     },
 
     getStatusLabel(status) {

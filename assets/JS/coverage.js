@@ -101,7 +101,13 @@ const CoverageModule = (function () {
 
     searchBtn?.addEventListener('click', () => {
       const q = queryInput?.value || '';
-      showResult(ByteLink.findNeighborhood(q));
+      const digits = q.replace(/\D/g, '');
+      if (digits.length === 8) {
+        const lookup = ByteLink.lookupCepCoverage(digits);
+        showResult(lookup.valid ? lookup.neighborhood : null);
+      } else {
+        showResult(ByteLink.findNeighborhood(q));
+      }
     });
 
     queryInput?.addEventListener('keydown', (e) => {

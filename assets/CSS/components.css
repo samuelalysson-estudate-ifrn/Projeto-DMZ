@@ -676,6 +676,25 @@
   padding: 2.5rem;
 }
 
+.auth-dashboard__header {
+  margin-bottom: 2rem;
+}
+
+.auth-dashboard__header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.auth-dashboard__logout {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .dashboard-grid {
   display: grid;
   gap: 1.5rem;
@@ -1064,7 +1083,8 @@
   align-items: center;
   padding: 6rem 0 4rem;
   overflow: hidden;
-  background: var(--gradient-hero);
+  background: #22242a;
+  background: linear-gradient(135deg, #22242a 0%, #1a1040 45%, #0d1528 100%);
   color: #fff;
 }
 
@@ -1118,6 +1138,109 @@
   max-width: 560px;
   margin-inline: auto;
   filter: drop-shadow(0 20px 60px rgba(138, 61, 204, 0.35));
+}
+
+/* Carrossel Hero — 3 perfis de cliente */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hero-carousel__track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 280px;
+  aspect-ratio: 7 / 5;
+}
+
+.hero-carousel__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  margin: 0;
+}
+
+.hero-carousel__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Slide 1: fibra — fade esquerda + bordas superior/inferior */
+.hero-carousel__slide--fibra::after {
+  background:
+    linear-gradient(to right, #22242a 0%, rgba(34, 36, 42, 0.85) 12%, transparent 48%),
+    linear-gradient(to bottom, #22242a 0%, transparent 14%, transparent 86%, #22242a 100%);
+}
+
+.hero-carousel__slide--fibra img {
+  object-position: 72% center;
+}
+
+/* Slide 2: gamer — máscara radial no sujeito */
+.hero-carousel__slide--gamer::after {
+  background: radial-gradient(
+    ellipse 75% 80% at 62% 48%,
+    transparent 0%,
+    rgba(26, 16, 64, 0.25) 45%,
+    rgba(34, 36, 42, 0.92) 100%
+  );
+}
+
+.hero-carousel__slide--gamer img {
+  object-position: 58% center;
+}
+
+/* Slide 3: família — elipse suave + bordas escuras */
+.hero-carousel__slide--familia::after {
+  background:
+    radial-gradient(ellipse 58% 62% at 50% 42%, transparent 0%, rgba(34, 36, 42, 0.55) 72%, #22242a 100%),
+    linear-gradient(to right, #22242a 0%, transparent 18%, transparent 82%, #22242a 100%);
+}
+
+.hero-carousel__slide--familia img {
+  object-position: center 40%;
+}
+
+.hero-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.hero-carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.hero-carousel__dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.hero-carousel__dot--active {
+  background: var(--cyan, #00c6ff);
+  transform: scale(1.15);
 }
 
 .stats-bar {
@@ -1471,9 +1594,38 @@
   background: var(--gray-dark);
 }
 
-.gallery-item--empty {
-  background: var(--gray-light);
-  border: 2px dashed rgba(51, 58, 69, 0.2);
+.gallery-item--instalacao {
+  min-height: 260px;
+  background-color: var(--gray-dark);
+  background-image: url('../img/Tecnico%20especializado.jpg');
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+}
+
+.gallery-item--tecnico {
+  background-position: 50% center;
+}
+
+.gallery-item--atendente {
+  background-position: 0% center;
+}
+
+.gallery-item--monitoramento {
+  background-position: 100% center;
+}
+
+.gallery-item--instalacao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 32%,
+    rgba(0, 0, 0, 0.12) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .gallery-item img {
@@ -1488,10 +1640,12 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1rem;
-  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  z-index: 1;
+  padding: 1.25rem 1rem 1rem;
+  background: none;
   color: #fff;
   font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 
 /* FAQ home compacto */

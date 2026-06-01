@@ -18,7 +18,7 @@
         </div>
         <button type="submit" class="btn btn--primary btn--block">Entrar</button>
         <p style="margin-top:1rem;text-align:center;font-size:0.85rem;color:var(--text-muted)">
-          Demo: CPF 000.000.000-00 | Senha: bytelink2024
+          Demo: CPF 000.000.000-00 | Senha: bytelink2026
         </p>
         <p style="margin-top:1rem;text-align:center">
           <button type="button" class="btn btn--ghost btn--sm" id="btn-forgot">Esqueci minha senha</button>
@@ -29,9 +29,16 @@
 
     <!-- Dashboard -->
     <div id="auth-dashboard" hidden>
-      <header class="reveal" style="margin-bottom:2rem">
-        <h1>Olá, <span id="dash-name">Cliente</span>!</h1>
-        <p class="section__desc">Plano <strong id="dash-plan">—</strong></p>
+      <header class="auth-dashboard__header reveal">
+        <div class="auth-dashboard__header-row">
+          <div>
+            <h1>Olá, <span id="dash-name">Cliente</span>!</h1>
+            <p class="section__desc">Plano <strong id="dash-plan">—</strong></p>
+          </div>
+          <button type="button" class="btn btn--ghost auth-dashboard__logout" data-logout>
+            <i data-lucide="log-out" aria-hidden="true"></i> Sair
+          </button>
+        </div>
       </header>
 
       <div class="kpi-grid reveal">
@@ -105,7 +112,7 @@
             <label><input type="checkbox" id="settings-email-notif" checked> Notificações por e-mail</label>
           </div>
           <button type="submit" class="btn btn--primary">Salvar</button>
-          <button type="button" class="btn btn--ghost" id="btn-logout" style="margin-left:0.5rem">Sair</button>
+          <button type="button" class="btn btn--ghost" data-logout style="margin-left:0.5rem">Sair da conta</button>
         </form>
       </div>
     </div>

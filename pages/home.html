@@ -12,12 +12,25 @@
         Internet Fibra Óptica de ultra velocidade para sua casa ou empresa no Rio Grande do Norte.
       </p>
       <div class="hero-v2__ctas">
-        <a href="#planos-destaque" class="btn btn--primary btn--lg">Ver Planos</a>
-        <a href="https://fast.com" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--lg">Teste de Velocidade</a>
+        <a href="#home" class="btn btn--primary btn--lg" data-route="home" data-scroll="planos-destaque">Ver Planos</a>
+        <a href="#speedtest" class="btn btn--ghost btn--lg" data-route="speedtest">Teste de Velocidade</a>
       </div>
     </div>
     <div class="hero-v2__visual reveal">
-      <div id="img-rocket_hero" class="hero__rocket-img hero__rocket-img--empty" role="img" aria-label=""></div>
+      <div class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Destaques por perfil de cliente">
+        <div class="hero-carousel__track" id="hero-carousel-track">
+          <div class="hero-carousel__slide hero-carousel__slide--fibra" role="group" aria-label="Ultra velocidade">
+            <img src="assets/img/Cabos.webp" alt="Fibra óptica e cabos de rede em alta velocidade" width="560" height="400" loading="eager">
+          </div>
+          <div class="hero-carousel__slide hero-carousel__slide--gamer" role="group" aria-label="Internet para gamers">
+            <img src="assets/img/Internet-para-Gamers-scaled-1-1536x864.jpg" alt="Gamer com headset em setup com iluminação neon" width="560" height="400" loading="lazy">
+          </div>
+          <div class="hero-carousel__slide hero-carousel__slide--familia" role="group" aria-label="Família conectada">
+            <img src="assets/img/Familia%20conectada.png" alt="Família assistindo TV e streaming em casa" width="560" height="400" loading="lazy">
+          </div>
+        </div>
+        <div class="hero-carousel__dots" id="hero-carousel-dots" role="tablist" aria-label="Selecionar slide"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -232,13 +245,13 @@
       <p class="section__desc">Técnicos certificados, famílias conectadas e a velocidade da luz em cada instalação.</p>
     </header>
     <div class="gallery-grid reveal-stagger">
-      <figure class="gallery-item gallery-item--empty reveal">
+      <figure class="gallery-item gallery-item--instalacao gallery-item--tecnico reveal">
         <figcaption class="gallery-item__caption">Técnicos especializados</figcaption>
       </figure>
-      <figure class="gallery-item gallery-item--empty reveal">
+      <figure class="gallery-item gallery-item--instalacao gallery-item--atendente reveal">
         <figcaption class="gallery-item__caption">Conectando famílias</figcaption>
       </figure>
-      <figure class="gallery-item gallery-item--empty reveal">
+      <figure class="gallery-item gallery-item--instalacao gallery-item--monitoramento reveal">
         <figcaption class="gallery-item__caption">Velocidade da luz</figcaption>
       </figure>
     </div>

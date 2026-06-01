@@ -115,16 +115,6 @@
   margin: 1rem 0;
 }
 
-.hero__rocket-img {
-  animation: floatRocket 4s ease-in-out infinite;
-}
-
-.hero__rocket-img--empty {
-  width: 100%;
-  max-width: 560px;
-  min-height: 280px;
-  margin-inline: auto;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px dashed rgba(255, 255, 255, 0.2);
+.hero-carousel__slide img {
+  animation: floatRocket 5s ease-in-out infinite;
 }

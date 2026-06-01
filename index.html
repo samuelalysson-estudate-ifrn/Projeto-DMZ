@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BytrLink - Internet fibra óptica de ultra velocidade no RN. Conectando você ao futuro com a velocidade da luz.">
   <title>BytrLink | Internet Fibra Óptica</title>
+  <link rel="icon" href="assets/img/logo-bytelink.png" type="image/png">
   <style>
     :root{--blue:#0078E7;--purple:#8A3DCC;--gray-dark:#333A45}
     *,*::before,*::after{box-sizing:border-box}
@@ -14,10 +15,10 @@
     .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.6rem 0}
     #app-content{min-height:60vh;padding-top:76px}
   </style>
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/CSS/main.css">
+  <link rel="stylesheet" href="assets/CSS/components.css">
+  <link rel="stylesheet" href="assets/CSS/animations.css">
+  <link rel="stylesheet" href="assets/CSS/responsive.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -34,7 +35,8 @@
           <li><a href="#home" class="navbar__link" data-route="home">Início</a></li>
           <li><a href="#home" class="navbar__link" data-route="home" data-scroll="planos-destaque">Planos</a></li>
           <li><a href="#coverage" class="navbar__link" data-route="coverage">Cobertura</a></li>
-          <li><a href="#home" class="navbar__link" data-route="home" data-scroll="sobre">Sobre</a></li>
+          <li><a href="#speedtest" class="navbar__link" data-route="speedtest">Speed Test</a></li>
+          <li><a href="#faq" class="navbar__link" data-route="faq">FAQ</a></li>
           <li><a href="#contact" class="navbar__link" data-route="contact">Contato</a></li>
         </ul>
       </nav>
@@ -60,8 +62,10 @@
         <ul class="nav-drawer__links">
           <li><a href="#home" data-route="home">Início</a></li>
           <li><a href="#home" data-route="home" data-scroll="planos-destaque">Planos</a></li>
+          <li><a href="#plans" data-route="plans">Tabela de planos</a></li>
           <li><a href="#coverage" data-route="coverage">Cobertura</a></li>
-          <li><a href="#home" data-route="home" data-scroll="sobre">Sobre</a></li>
+          <li><a href="#speedtest" data-route="speedtest">Speed Test</a></li>
+          <li><a href="#faq" data-route="faq">FAQ</a></li>
           <li><a href="#contact" data-route="contact">Contato</a></li>
           <li><a href="#client-area" data-route="client-area">Área do Cliente</a></li>
         </ul>
@@ -86,9 +90,11 @@
       <div>
         <h3 class="site-footer__title">Links rápidos</h3>
         <ul class="site-footer__links">
-          <li><a href="#home" data-route="home">Planos</a></li>
+          <li><a href="#home" data-route="home" data-scroll="planos-destaque">Planos</a></li>
+          <li><a href="#plans" data-route="plans">Tabela de planos</a></li>
           <li><a href="#coverage" data-route="coverage">Cobertura</a></li>
-          <li><a href="#home" data-route="home" data-scroll="sobre">Sobre</a></li>
+          <li><a href="#speedtest" data-route="speedtest">Speed Test</a></li>
+          <li><a href="#faq" data-route="faq">FAQ</a></li>
           <li><a href="#contact" data-route="contact">Contato</a></li>
         </ul>
       </div>
@@ -103,8 +109,8 @@
       <div>
         <h3 class="site-footer__title">Redes sociais</h3>
         <div class="site-footer__social">
-          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="https://www.facebook.com/bytelink" target="_blank" rel="noopener noreferrer" aria-label="Facebook BytrLink"><i data-lucide="facebook"></i></a>
+          <a href="https://www.instagram.com/bytelink" target="_blank" rel="noopener noreferrer" aria-label="Instagram BytrLink"><i data-lucide="instagram"></i></a>
           <a href="https://wa.me/5584999999999" aria-label="WhatsApp" target="_blank" rel="noopener"><i data-lucide="message-circle"></i></a>
         </div>
       </div>
@@ -131,10 +137,10 @@
 
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/utils.js"></script>
-  <script defer src="assets/js/coverage.js"></script>
-  <script defer src="assets/js/speedtest.js"></script>
-  <script defer src="assets/js/auth.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/JS/utils.js"></script>
+  <script defer src="assets/JS/coverage.js"></script>
+  <script defer src="assets/JS/speedtest.js"></script>
+  <script defer src="assets/JS/auth.js"></script>
+  <script defer src="assets/JS/app.js"></script>
 </body>
 </html>

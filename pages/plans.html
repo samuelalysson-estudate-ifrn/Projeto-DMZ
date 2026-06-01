@@ -1,10 +1,10 @@
-<!-- ByteLink - Planos detalhados -->
+<!-- BytrLink - Planos detalhados (alinhado à home e utils.js) -->
 <section class="section page-section reveal" aria-labelledby="plans-page-title">
   <div class="container">
     <header class="section__header">
       <span class="section__label">Planos</span>
       <h1 id="plans-page-title" class="section__title">Tabela comparativa de planos</h1>
-      <p class="section__desc">Compare recursos e escolha o plano perfeito para sua casa ou empresa.</p>
+      <p class="section__desc">Fibra óptica, Wi-Fi incluso e suporte 24h. Escolha a velocidade ideal.</p>
     </header>
 
     <div class="plans-table-wrap">
@@ -12,37 +12,32 @@
         <thead>
           <tr>
             <th scope="col">Recurso</th>
-            <th scope="col">Básico</th>
-            <th scope="col">Premium</th>
-            <th scope="col">Ultra</th>
-            <th scope="col">Fibra Pro</th>
+            <th scope="col">300 MEGA</th>
+            <th scope="col">600 MEGA</th>
+            <th scope="col">1 GIGA</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Velocidade</th>
-            <td>100 Mbps</td>
             <td>300 Mbps</td>
-            <td>500 Mbps</td>
+            <td>600 Mbps</td>
             <td>1 Gbps</td>
           </tr>
           <tr>
             <th scope="row">Preço mensal</th>
             <td>R$ 79,90</td>
-            <td>R$ 119,90</td>
-            <td>R$ 179,90</td>
-            <td>R$ 249,90</td>
+            <td>R$ 99,90</td>
+            <td>R$ 129,90</td>
           </tr>
           <tr>
-            <th scope="row">Wi-Fi 6</th>
-            <td>—</td>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓ Mesh</td>
+            <th scope="row">Wi-Fi</th>
+            <td>Grátis</td>
+            <td>Wi-Fi 6 grátis</td>
+            <td>Wi-Fi 6 Mesh</td>
           </tr>
           <tr>
             <th scope="row">Instalação grátis</th>
-            <td>✓</td>
             <td>✓</td>
             <td>✓</td>
             <td>✓</td>
@@ -52,25 +47,21 @@
             <td>12 meses</td>
             <td>12 meses</td>
             <td>12 meses</td>
-            <td>12 meses</td>
           </tr>
           <tr>
             <th scope="row">Franquia de dados</th>
             <td>Ilimitado</td>
             <td>Ilimitado</td>
             <td>Ilimitado</td>
-            <td>Ilimitado</td>
           </tr>
           <tr>
             <th scope="row">Suporte</th>
-            <td>24/7</td>
-            <td>Prioritário</td>
-            <td>VIP</td>
-            <td>Gerente dedicado</td>
+            <td>24h</td>
+            <td>24h prioritário</td>
+            <td>VIP 24h</td>
           </tr>
           <tr>
             <th scope="row"></th>
-            <td><a href="#contact" class="btn btn--primary btn--sm" data-route="contact">Assinar</a></td>
             <td><a href="#contact" class="btn btn--primary btn--sm" data-route="contact">Assinar</a></td>
             <td><a href="#contact" class="btn btn--primary btn--sm" data-route="contact">Assinar</a></td>
             <td><a href="#contact" class="btn btn--primary btn--sm" data-route="contact">Assinar</a></td>
@@ -79,31 +70,49 @@
       </table>
     </div>
 
-    <div class="plans-grid" style="margin-top:3rem">
-      <article class="plan-card reveal">
-        <div class="plan-card__speed">100 <span class="plan-card__unit">Mbps</span></div>
-        <h3>Básico</h3>
-        <p class="plan-card__price">R$ 79,90<small>/mês</small></p>
-        <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+    <div class="plans-v2__grid reveal-stagger" style="margin-top:3rem">
+      <article class="plan-card-v2 reveal">
+        <div class="plan-card-v2__head plan-card-v2__head--blue">
+          <div class="plan-card-v2__speed">300 MEGA</div>
+          <div class="plan-card-v2__price">R$ 79,90<small>/mês</small></div>
+        </div>
+        <div class="plan-card-v2__body">
+          <ul class="plan-card-v2__features">
+            <li>Fibra Óptica</li>
+            <li>Wi-Fi Grátis</li>
+            <li>Suporte 24h</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+        </div>
       </article>
-      <article class="plan-card plan-card--popular reveal">
-        <span class="plan-card__badge">MAIS POPULAR</span>
-        <div class="plan-card__speed">300 <span class="plan-card__unit">Mbps</span></div>
-        <h3>Premium</h3>
-        <p class="plan-card__price">R$ 119,90<small>/mês</small></p>
-        <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+      <article class="plan-card-v2 plan-card-v2--featured reveal">
+        <span class="plan-card-v2__ribbon">MAIS POPULAR</span>
+        <div class="plan-card-v2__head plan-card-v2__head--indigo">
+          <div class="plan-card-v2__speed">600 MEGA</div>
+          <div class="plan-card-v2__price">R$ 99,90<small>/mês</small></div>
+        </div>
+        <div class="plan-card-v2__body">
+          <ul class="plan-card-v2__features">
+            <li>Fibra Óptica</li>
+            <li>Wi-Fi 6 Grátis</li>
+            <li>Suporte 24h Prioritário</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+        </div>
       </article>
-      <article class="plan-card reveal">
-        <div class="plan-card__speed">500 <span class="plan-card__unit">Mbps</span></div>
-        <h3>Ultra</h3>
-        <p class="plan-card__price">R$ 179,90<small>/mês</small></p>
-        <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
-      </article>
-      <article class="plan-card reveal">
-        <div class="plan-card__speed">1 <span class="plan-card__unit">Gbps</span></div>
-        <h3>Fibra Pro</h3>
-        <p class="plan-card__price">R$ 249,90<small>/mês</small></p>
-        <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+      <article class="plan-card-v2 reveal">
+        <div class="plan-card-v2__head plan-card-v2__head--purple">
+          <div class="plan-card-v2__speed">1 GIGA</div>
+          <div class="plan-card-v2__price">R$ 129,90<small>/mês</small></div>
+        </div>
+        <div class="plan-card-v2__body">
+          <ul class="plan-card-v2__features">
+            <li>Fibra Simétrica</li>
+            <li>Wi-Fi 6 Mesh</li>
+            <li>Suporte VIP 24h</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--block" data-route="contact">Contratar</a>
+        </div>
       </article>
     </div>
   </div>
